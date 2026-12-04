@@ -16,7 +16,7 @@ fi
 $PRIV xbps-install -Syu
 
 PACKAGES="
-waybar
+Waybar
 awww
 brightnessctl
 cairo-devel
