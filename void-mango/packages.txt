@@ -1,9 +1,0 @@
-
-#THESE ARE THE PACKAGES I HAVE ON MY LATEST VOID DESKTOP ENVIRONMENT
-
-# Install with "sudo xbps-install -Su"
-
-Waybar awww base-devel base-system brightnessctl cairo-devel cava cmatrix dbus elogind fastfetch \
-font-awesome foot fuzzel gearlever git glxinfo grim grub imv intel-video-accel mangowc mesa-dri \
-nautilus noto-fonts-cjk pipewire python3-devel python3-pipx slurp vim wireplumber wl-clipboard \
-xwayland-satellite yazi
