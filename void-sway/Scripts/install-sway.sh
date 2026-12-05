@@ -50,7 +50,7 @@ enable_nonfree_repo() {
 install_sway_environment() {
   install_packages \
     sway swaybg swaylock swayidle i3status wofi foot mako \
-    grim slurp wl-clipboard \
+    grim slurp wl-clipboard upower\
     pipewire wireplumber brightnessctl \
     xorg-server-xwayland mesa-dri \
     xdg-user-dirs xdg-utils xdg-desktop-portal xdg-desktop-portal-wlr \
