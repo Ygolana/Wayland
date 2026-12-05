@@ -5,10 +5,11 @@
 # Read `man 5 sway` for a complete reference.
 
 ### Startup services
+exec noctalia
 exec pipewire
 
 ### Window appearance
-# 0 = Disable window title bars
+# Disable window title bars
 default_border pixel 0
 gaps outer 2
 gaps inner 2
@@ -24,16 +25,21 @@ set $down j
 set $up k
 set $right l
 
-# Preferred terminal emulator
+# Preferred defaults (terminal emulator, app launcher, browser, etc.)
 set $term foot
-
-# Preferred application launcher
-set $menu wofi --show drun
+#set $menu wofi --show drun
+set $browser /opt/helium-0.22.5.1-x86_64.AppImage
+set $files luciole
 
 ### Output configuration
 #
 # Default wallpaper (more resolutions are available in /usr/share/backgrounds/sway/)
-output * bg /home/zieno/mywall/2nd-collection/mount.jpg fill
+#output * bg /home/zieno/mywall/2nd-collection/mount.jpg fill
+
+#output * {
+#    corner_radius 18
+#}
+
 #
 # Example configuration:
 #
@@ -81,8 +87,10 @@ input * {
 
 # Basics
 bindsym $mod+Return exec $term
+#bindsym $mod+d exec $menu
+bindsym $mod+w exec $browser
+bindsym $mod+e exec $files
 bindsym $mod+q kill
-bindsym $mod+d exec $menu
 
 # Drag floating windows with $mod + left mouse button.
 # Resize them with $mod + right mouse button.
@@ -91,10 +99,10 @@ bindsym $mod+d exec $menu
 floating_modifier $mod normal
 
 # Reload the configuration file
-bindsym $mod+Shift+c reload
+bindsym $mod+Shift+r reload
 
 # Exit sway (logs you out of your Wayland session)
-bindsym $mod+Shift+e exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -B 'Yes, exit sway' 'swaymsg exit'
+bindsym $mod+Shift+c exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -B 'Yes, exit sway' 'swaymsg exit'
 
 # Moving around: focus
 bindsym $mod+$left  focus left
@@ -163,9 +171,9 @@ bindsym $mod+b splith
 bindsym $mod+v splitv
 
 # Switch the current container's layout
-bindsym $mod+s layout stacking
-bindsym $mod+w layout tabbed
-bindsym $mod+e layout toggle split
+bindsym $mod+Shift+n layout stacking
+bindsym $mod+Shift+w layout tabbed
+bindsym $mod+Shift+e layout toggle split
 
 # Fullscreen the focused window
 bindsym $mod+f fullscreen
@@ -227,19 +235,23 @@ bindsym Print exec grim
 
 ### Status bar
 # Read `man 5 sway-bar` for more information about this section.
-bar {
-    status_command i3status
-    position top
-    font pango:Monospace 12
-
-    colors {
-        background         #28282840
-        statusline         #FFFFFF
-        separator          #888899
-        focused_workspace  #44444880 #44444880 #FFFFFF
-        inactive_workspace #22222840 #22222840 #BBBBBB
-    }
-}
+#bar {
+#    status_command i3status
+#    position top
+#    font pango:Monospace 12
+#
+#    colors {
+#        background         #28282840
+#        statusline         #FFFFFF
+#        separator          #888899
+#        focused_workspace  #44444880 #44444880 #FFFFFF
+#        inactive_workspace #22222840 #22222840 #BBBBBB
+#    }
+#}
 
 ### Extra configuration
 include /etc/sway/config.d/*
+
+include ~/.config/sway/binds.conf
+
+include ~/.config/sway/noctalia
