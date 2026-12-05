@@ -37,6 +37,7 @@ pipewire
 python3-devel
 python3-pipx
 slurp
+upower
 neovim
 wireplumber
 wl-clipboard
